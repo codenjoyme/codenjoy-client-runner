@@ -56,10 +56,11 @@ public class SolutionTest {
     @Test
     public void shouldThrowException_whenPlatformIsInvalid() {
         // then
+        String target = String.format(".%starget", File.separator);
         expectThrows(IllegalArgumentException.class,
-                "Solution platform not supported for sources: '.\\target'",
+                String.format("Solution platform not supported for sources: '%s'", target),
                 // when
-                () -> Solution.from(token, new File("./target")));
+                () -> Solution.from(token, new File(target)));
     }
 
     @Test
